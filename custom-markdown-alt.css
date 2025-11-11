@@ -1,0 +1,21 @@
+/* 在 Markdown 预览中显示图片的 alt 文本 */
+.github-markdown-body img[alt]:not([alt=""]) {
+  display: block;
+}
+
+.github-markdown-body img[alt]:not([alt=""])::after {
+  content: attr(alt);
+  display: block;
+  margin-top: 8px;
+  color: #656d76;
+  /* 浅色主题 */
+  font-size: 13px;
+  font-style: italic;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* 暗色主题适配 */
+.vscode-dark .github-markdown-body img[alt]:not([alt=""])::after {
+  color: #8b949e;
+}
