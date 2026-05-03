@@ -1,0 +1,939 @@
+<section id="nice" data-tool="mdnice编辑器" data-website="https://www.mdnice.com">
+  <h1 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">数据分析笔记02：数值方法</span><span
+      class="suffix"></span></h1>
+  <h2 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">描述统计学的数值方法</span><span
+      class="suffix"></span></h2>
+  <h3 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">基本术语</span><span class="suffix"></span>
+  </h3>
+  <h4 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">样本统计量与总体参数</span><span
+      class="suffix"></span></h4>
+  <p data-tool="mdnice编辑器">样本统计量（Sample Statistics）：</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>使用样本数据计算得到的度量值。</section>
+    </li>
+    <li>
+      <section>用于估计总体特征。</section>
+    </li>
+    <li>
+      <section>是总体参数的点估计。</section>
+    </li>
+  </ul>
+  <p data-tool="mdnice编辑器">总体参数（Population Parameters）：</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>使用总体数据计算得到的度量值。</section>
+    </li>
+    <li>
+      <section>反映总体的真实特征。</section>
+    </li>
+    <li>
+      <section>通常未知，需要通过样本统计量进行估计。</section>
+    </li>
+  </ul>
+  <p data-tool="mdnice编辑器">关键理解：在实际应用中，通常无法获取完整的总体数据，因此主要依赖样本统计量推断总体参数。</p>
+  <h3 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">位置的度量</span><span class="suffix"></span>
+  </h3>
+  <h4 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">1. 平均数（Mean）</span><span
+      class="suffix"></span></h4>
+  <p data-tool="mdnice编辑器">平均数是衡量数据中心位置的最常用指标。</p>
+  <h5 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">算术平均数</span><span class="suffix"></span>
+  </h5>
+  <p data-tool="mdnice编辑器">样本平均数公式：</p>
+  <span class="span-block-equation" style="cursor:pointer" data-tool="mdnice编辑器"><img class="Formula-image" eeimg="1"
+      src="//www.zhihu.com/equation?tex=%5Cbar%7BX%7D%20%3D%20%5Cfrac%7B%5Csum%20X_i%7D%7Bn%7D%20%0A%5C%5C" alt="\bar{X} = \frac{\sum X_i}{n}
+\\"></span>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section><span class="span-inline-equation" style="cursor:pointer"><img class="Formula-image" eeimg="1"
+            src="//www.zhihu.com/equation?tex=%5Cbar%7BX%7D" alt="\bar{X}"></span>：样本平均数。</section>
+    </li>
+    <li>
+      <section><span class="span-inline-equation" style="cursor:pointer"><img class="Formula-image" eeimg="1"
+            src="//www.zhihu.com/equation?tex=X_i" alt="X_i"></span>：第i个观测值。</section>
+    </li>
+    <li>
+      <section><span class="span-inline-equation" style="cursor:pointer"><img class="Formula-image" eeimg="1"
+            src="//www.zhihu.com/equation?tex=n" alt="n"></span>：样本大小。</section>
+    </li>
+  </ul>
+  <p data-tool="mdnice编辑器">总体平均数公式：</p>
+  <span class="span-block-equation" style="cursor:pointer" data-tool="mdnice编辑器"><img class="Formula-image" eeimg="1"
+      src="//www.zhihu.com/equation?tex=%5Cmu%20%3D%20%5Cfrac%7B%5Csum%20X_i%7D%7BN%7D%20%0A%5C%5C" alt="\mu = \frac{\sum X_i}{N}
+\\"></span>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section><span class="span-inline-equation" style="cursor:pointer"><img class="Formula-image" eeimg="1"
+            src="//www.zhihu.com/equation?tex=%5Cmu" alt="\mu"></span>：总体平均数。</section>
+    </li>
+    <li>
+      <section><span class="span-inline-equation" style="cursor:pointer"><img class="Formula-image" eeimg="1"
+            src="//www.zhihu.com/equation?tex=N" alt="N"></span>：总体大小。</section>
+    </li>
+  </ul>
+  <p data-tool="mdnice编辑器">平均数的特性：</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>类似于跳跳板效应的支点，平衡数据分布。</section>
+    </li>
+    <li>
+      <section>受极端值影响显著：极大值使平均数右移，极小值使平均数左移。</section>
+    </li>
+  </ul>
+  <p data-tool="mdnice编辑器">实例分析（基于2025年员工年龄数据）：
+    原数据：[32, 41, 43, 49, 55]，平均数 = 44。
+    修改后：[32, 41, 43, 49, 75]，平均数 = 48。
+    结论：极值增加20，平均数增加4。</p>
+  <h5 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">加权平均数</span><span class="suffix"></span>
+  </h5>
+  <p data-tool="mdnice编辑器">适用于观测值具有不同重要性时。
+    公式：</p>
+  <span class="span-block-equation" style="cursor:pointer" data-tool="mdnice编辑器"><img class="Formula-image" eeimg="1"
+      src="//www.zhihu.com/equation?tex=%5Cbar%7BX%7D_w%20%3D%20%5Cfrac%7B%5Csum%20W_i%20%5Ctimes%20X_i%7D%7B%5Csum%20W_i%7D%20%0A%5C%5C"
+      alt="\bar{X}_w = \frac{\sum W_i \times X_i}{\sum W_i}
+\\"></span>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section><span class="span-inline-equation" style="cursor:pointer"><img class="Formula-image" eeimg="1"
+            src="//www.zhihu.com/equation?tex=W_i" alt="W_i"></span>：第i个观测值的权重。</section>
+    </li>
+    <li>
+      <section><span class="span-inline-equation" style="cursor:pointer"><img class="Formula-image" eeimg="1"
+            src="//www.zhihu.com/equation?tex=X_i" alt="X_i"></span>：第i个观测值。</section>
+    </li>
+  </ul>
+  <p data-tool="mdnice编辑器">实际应用例子：2025年原材料采购。</p>
+  <section class="table-container" data-tool="mdnice编辑器">
+    <table data-draft-node="block" data-draft-type="table" data-size="normal">
+
+      <tbody>
+        <tr>
+          <th>批次</th>
+          <th>单价(元)</th>
+          <th>数量(件)</th>
+          <th>金额(元)</th>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>3.5</td>
+          <td>1300</td>
+          <td>4550</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>3.8</td>
+          <td>600</td>
+          <td>2280</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>3.2</td>
+          <td>800</td>
+          <td>2560</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>3.6</td>
+          <td>1100</td>
+          <td>3960</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>3.4</td>
+          <td>2600</td>
+          <td>8840</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <p data-tool="mdnice编辑器">计算过程：</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>总金额：4550 + 2280 + 2560 + 3960 + 8840 = 22190元。</section>
+    </li>
+    <li>
+      <section>总数量：1300 + 600 + 800 + 1100 + 2600 = 6400件。</section>
+    </li>
+    <li>
+      <section>加权平均单价：22190 ÷ 6400 = 3.47元/件。</section>
+    </li>
+  </ul>
+  <h5 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">几何平均数</span><span class="suffix"></span>
+  </h5>
+  <p data-tool="mdnice编辑器">专用于计算平均增长率。
+    公式：</p>
+  <span class="span-block-equation" style="cursor:pointer" data-tool="mdnice编辑器"><img class="Formula-image" eeimg="1"
+      src="//www.zhihu.com/equation?tex=X_g%20%3D%20%5Csqrt%5Bn%5D%7BX_1%20%5Ctimes%20X_2%20%5Ctimes%20%5Ccdots%20%5Ctimes%20X_n%7D%20%0A%5C%5C"
+      alt="X_g = \sqrt[n]{X_1 \times X_2 \times \cdots \times X_n}
+\\"></span>
+  <p data-tool="mdnice编辑器">关键应用：投资收益率分析。
+    实例：基金十年投资分析（基于2025年数据）。</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>初始投资：100美元。</section>
+    </li>
+    <li>
+      <section>十年后价值：148.72美元。</section>
+    </li>
+    <li>
+      <section>总增长因子：1.4872。</section>
+    </li>
+  </ul>
+  <p data-tool="mdnice编辑器">几何平均数计算：
+    平均年收益率 = <span class="span-inline-equation" style="cursor:pointer"><img class="Formula-image" eeimg="1"
+        src="//www.zhihu.com/equation?tex=%5Csqrt%5B10%5D%7B1.4872%7D%20-%201%20%3D%204.05%5C%25"
+        alt="\sqrt[10]{1.4872} - 1 = 4.05\%"></span>。
+    错误算术平均数：直接对各年收益率求平均 = 6.12%。
+    结论：算术平均数会夸大实际收益率。</p>
+  <p data-tool="mdnice编辑器">重要提醒：计算连续时期的平均增长率必须使用几何平均数。</p>
+  <h4 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">2. 中位数（Median）</span><span
+      class="suffix"></span></h4>
+  <p data-tool="mdnice编辑器">中位数是对变量中心位置的另一种度量，不受极端值影响。</p>
+  <p data-tool="mdnice编辑器">计算方法：</p>
+  <ol data-tool="mdnice编辑器">
+    <li>
+      <section>将数据按升序排列。</section>
+    </li>
+    <li>
+      <section>若数据个数为奇数，取中间位置数值；若为偶数，取中间两个数值的平均。</section>
+    </li>
+  </ol>
+  <p data-tool="mdnice编辑器">优势：</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>不受极端值影响。</section>
+    </li>
+    <li>
+      <section>适用于偏态分布数据。</section>
+    </li>
+    <li>
+      <section>计算简单直观。</section>
+    </li>
+  </ul>
+  <h4 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">3. 众数（Mode）</span><span
+      class="suffix"></span></h4>
+  <p data-tool="mdnice编辑器">定义：出现次数最多的数据值。</p>
+  <p data-tool="mdnice编辑器">分类：</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>单一众数：只有一个数值出现次数最多。</section>
+    </li>
+    <li>
+      <section>双重众数：两个数值并列出现次数最多。</section>
+    </li>
+    <li>
+      <section>多重众数：三个或以上数值并列出现次数最多。</section>
+    </li>
+  </ul>
+  <p data-tool="mdnice编辑器">实例：2025年手机游戏击杀统计数据。</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>数据：[10, 10, 10, 13, 6] → 众数：10。</section>
+    </li>
+    <li>
+      <section>数据：[10, 10, 9, 9, 13] → 众数：9和10。</section>
+    </li>
+  </ul>
+  <p data-tool="mdnice编辑器">注意：多重众数数据集的参考意义较小，建议结合平均数和中位数分析。</p>
+  <h4 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">4. 百分位数（Percentiles）</span><span
+      class="suffix"></span></h4>
+  <p data-tool="mdnice编辑器">百分位数精确描述数据在最小值和最大值之间的分布情况。</p>
+  <p data-tool="mdnice编辑器">定义：第P百分位数（DP）将数据分为两部分：</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>约P%的观测值 &lt; DP。</section>
+    </li>
+    <li>
+      <section>约(100-P)%的观测值 &gt; DP。</section>
+    </li>
+  </ul>
+  <p data-tool="mdnice编辑器">教育应用实例：2025年高考模拟考试，考生得分612分，位于年级第95百分位数。
+    解读：</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>95%的学生分数低于612分。</section>
+    </li>
+    <li>
+      <section>5%的学生分数高于612分。</section>
+    </li>
+    <li>
+      <section>结论：该考生成绩优秀。</section>
+    </li>
+  </ul>
+  <p data-tool="mdnice编辑器">计算方法：</p>
+  <ol data-tool="mdnice编辑器">
+    <li>
+      <section>数据升序排列。</section>
+    </li>
+    <li>
+      <section>计算位置：位置 = (P/100) × (n+1)。</section>
+    </li>
+    <li>
+      <section>若位置为整数，取该位置数值；若有小数，使用插值法。</section>
+    </li>
+  </ol>
+  <p data-tool="mdnice编辑器">实例：12名毕业生起薪数据（2025年水平）。
+    排序后数据：[5200, 5800, 6000, 6300, 6800, 7300, 7325, 7800, 8000, 9000, 9200, 9300]。
+    计算第80百分位数：</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>位置 = (80/100) × (12+1) = 10.4。</section>
+    </li>
+    <li>
+      <section>第80百分位数 = 9000 + 0.4 × (9200 - 9000) = 9080元。</section>
+    </li>
+  </ul>
+  <h4 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">5. 四分位数（Quartiles）</span><span
+      class="suffix"></span></h4>
+  <p data-tool="mdnice编辑器">四分位数将数据分为四个相等部分，每部分包含25%的观测值。</p>
+  <p data-tool="mdnice编辑器">定义：</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>第一四分位数(Q1)：第25百分位数。</section>
+    </li>
+    <li>
+      <section>第二四分位数(Q2)：第50百分位数（中位数）。</section>
+    </li>
+    <li>
+      <section>第三四分位数(Q3)：第75百分位数。</section>
+    </li>
+  </ul>
+  <p data-tool="mdnice编辑器">计算方法：使用百分位数计算公式。</p>
+  <h3 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">变异程度的度量</span><span class="suffix"></span>
+  </h3>
+  <p data-tool="mdnice编辑器">变异程度反映数据的离散程度或稳定性，是评估风险的重要指标。</p>
+  <p data-tool="mdnice编辑器">供应商案例背景：两家供应商A和B，平均交货时间均为10天。</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>供应商A：交货时间变化小，集中在9-11天。</section>
+    </li>
+    <li>
+      <section>供应商B：交货时间变化大，范围7-15天。</section>
+    </li>
+    <li>
+      <section>结论：变异程度小的供应商更可靠。</section>
+    </li>
+  </ul>
+  <h4 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">1. 极差（Range）</span><span
+      class="suffix"></span></h4>
+  <p data-tool="mdnice编辑器">定义：最大值 - 最小值。</p>
+  <p data-tool="mdnice编辑器">优点：</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>计算简单。</section>
+    </li>
+    <li>
+      <section>直观易懂。</section>
+    </li>
+  </ul>
+  <p data-tool="mdnice编辑器">缺点：</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>仅依赖两个极端值。</section>
+    </li>
+    <li>
+      <section>易受异常值影响。</section>
+    </li>
+    <li>
+      <section>无法反映数据整体分布。</section>
+    </li>
+  </ul>
+  <p data-tool="mdnice编辑器">实例：毕业生起薪数据极差：9300 - 5200 = 4100元。
+    含异常值：25000 - 5200 = 19800元。</p>
+  <h4 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">2. 四分位数间距（IQR）</span><span
+      class="suffix"></span></h4>
+  <p data-tool="mdnice编辑器">定义：Q3 - Q1。</p>
+  <p data-tool="mdnice编辑器">优势：</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>排除极端影响：使用中间50%数据。</section>
+    </li>
+    <li>
+      <section>计算简单，结果可靠。</section>
+    </li>
+  </ul>
+  <p data-tool="mdnice编辑器">应用：适用于包含异常值的数据集。</p>
+  <h4 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">3. 方差（Variance）</span><span
+      class="suffix"></span></h4>
+  <p data-tool="mdnice编辑器">方差是最重要的变异程度度量，使用所有数据点计算。</p>
+  <p data-tool="mdnice编辑器">方差公式：
+    样本方差：</p>
+  <span class="span-block-equation" style="cursor:pointer" data-tool="mdnice编辑器"><img class="Formula-image" eeimg="1"
+      src="//www.zhihu.com/equation?tex=s%5E2%20%3D%20%5Cfrac%7B%5Csum%20(X_i%20-%20%5Cbar%7BX%7D)%5E2%7D%7Bn-1%7D%20%0A%5C%5C"
+      alt="s^2 = \frac{\sum (X_i - \bar{X})^2}{n-1}
+\\"></span>
+  <p data-tool="mdnice编辑器">总体方差：</p>
+  <span class="span-block-equation" style="cursor:pointer" data-tool="mdnice编辑器"><img class="Formula-image" eeimg="1"
+      src="//www.zhihu.com/equation?tex=%5Csigma%5E2%20%3D%20%5Cfrac%7B%5Csum%20(X_i%20-%20%5Cmu)%5E2%7D%7BN%7D%20%0A%5C%5C"
+      alt="\sigma^2 = \frac{\sum (X_i - \mu)^2}{N}
+\\"></span>
+  <p data-tool="mdnice编辑器">为什么样本方差除以(n-1)？为确保估计的无偏性。</p>
+  <p data-tool="mdnice编辑器">方差计算实例：毕业生起薪数据。</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>样本平均数：<span class="span-inline-equation" style="cursor:pointer"><img class="Formula-image" eeimg="1"
+            src="//www.zhihu.com/equation?tex=%5Cbar%7BX%7D%20%3D%207385.42" alt="\bar{X} = 7385.42"></span>元。</section>
+    </li>
+    <li>
+      <section><span class="span-inline-equation" style="cursor:pointer"><img class="Formula-image" eeimg="1"
+            src="//www.zhihu.com/equation?tex=%5Csum%20(X_i%20-%20%5Cbar%7BX%7D)%5E2%20%3D%2017095000"
+            alt="\sum (X_i - \bar{X})^2 = 17095000"></span>。</section>
+    </li>
+    <li>
+      <section>方差：<span class="span-inline-equation" style="cursor:pointer"><img class="Formula-image" eeimg="1"
+            src="//www.zhihu.com/equation?tex=s%5E2%20%3D%2017095000%20%2F%20(12-1)%20%3D%201554090.91"
+            alt="s^2 = 17095000 / (12-1) = 1554090.91"></span>元²。</section>
+    </li>
+  </ul>
+  <p data-tool="mdnice编辑器">重要特性：</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>平均数离差和为零：<span class="span-inline-equation" style="cursor:pointer"><img class="Formula-image" eeimg="1"
+            src="//www.zhihu.com/equation?tex=%5Csum%20(X_i%20-%20%5Cbar%7BX%7D)%20%3D%200"
+            alt="\sum (X_i - \bar{X}) = 0"></span>。</section>
+    </li>
+    <li>
+      <section>方差单位：原数据单位的平方。</section>
+    </li>
+  </ul>
+  <h4 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">4. 标准差（Standard Deviation）</span><span
+      class="suffix"></span></h4>
+  <p data-tool="mdnice编辑器">定义：方差的平方根。</p>
+  <p data-tool="mdnice编辑器">公式：
+    样本标准差：<span class="span-inline-equation" style="cursor:pointer"><img class="Formula-image" eeimg="1"
+        src="//www.zhihu.com/equation?tex=s%20%3D%20%5Csqrt%7Bs%5E2%7D" alt="s = \sqrt{s^2}"></span>。
+    总体标准差：<span class="span-inline-equation" style="cursor:pointer"><img class="Formula-image" eeimg="1"
+        src="//www.zhihu.com/equation?tex=%5Csigma%20%3D%20%5Csqrt%7B%5Csigma%5E2%7D"
+        alt="\sigma = \sqrt{\sigma^2}"></span>。</p>
+  <p data-tool="mdnice编辑器">优势：</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>单位与原始数据一致。</section>
+    </li>
+    <li>
+      <section>更直观地度量离散程度。</section>
+    </li>
+    <li>
+      <section>广泛用于统计推断。</section>
+    </li>
+  </ul>
+  <p data-tool="mdnice编辑器">实例计算：<span class="span-inline-equation" style="cursor:pointer"><img class="Formula-image"
+        eeimg="1" src="//www.zhihu.com/equation?tex=s%20%3D%20%5Csqrt%7B1554090.91%7D%20%3D%201246.96"
+        alt="s = \sqrt{1554090.91} = 1246.96"></span>元。</p>
+  <h3 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">分布形态、相对位置与异常值检测</span><span
+      class="suffix"></span></h3>
+  <h4 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">1. 偏度（Skewness）</span><span
+      class="suffix"></span></h4>
+  <p data-tool="mdnice编辑器">偏度提供数据分布形态的数值度量。</p>
+  <p data-tool="mdnice编辑器">偏度数值含义：</p>
+  <section class="table-container" data-tool="mdnice编辑器">
+    <table data-draft-node="block" data-draft-type="table" data-size="normal">
+
+      <tbody>
+        <tr>
+          <th>分布类型</th>
+          <th>偏度值</th>
+          <th>特征描述</th>
+        </tr>
+        <tr>
+          <td>左偏分布</td>
+          <td>负值（如-0.85）</td>
+          <td>左侧尾巴长，数据右集中</td>
+        </tr>
+        <tr>
+          <td>对称分布</td>
+          <td>0</td>
+          <td>左右对称，正态分布</td>
+        </tr>
+        <tr>
+          <td>右偏分布</td>
+          <td>正值（如0.85）</td>
+          <td>右侧尾巴长，数据左集中</td>
+        </tr>
+        <tr>
+          <td>严重右偏</td>
+          <td>大正值（如1.62）</td>
+          <td>极度右偏，少数极大值</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <p data-tool="mdnice编辑器">重要性质：</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>对称分布：平均数 = 中位数。</section>
+    </li>
+    <li>
+      <section>右偏分布：平均数 &gt; 中位数，中位数更具代表性。</section>
+    </li>
+  </ul>
+  <p data-tool="mdnice编辑器">实例：2025年商店购物金额。</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>平均值：85.4元。</section>
+    </li>
+    <li>
+      <section>中位数：65.2元。</section>
+    </li>
+    <li>
+      <section>结论：严重右偏，中位数更代表典型消费水平。</section>
+    </li>
+  </ul>
+  <p data-tool="mdnice编辑器">实用建议：数据存在严重偏态时，中位数是首选位置度量指标。</p>
+  <h4 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">2. Z分数（Z-Score）</span><span
+      class="suffix"></span></h4>
+  <p data-tool="mdnice编辑器">Z分数测量观测值与平均数的相对位置。</p>
+  <p data-tool="mdnice编辑器">公式：</p>
+  <span class="span-block-equation" style="cursor:pointer" data-tool="mdnice编辑器"><img class="Formula-image" eeimg="1"
+      src="//www.zhihu.com/equation?tex=Z%20%3D%20%5Cfrac%7BX_i%20-%20%5Cbar%7BX%7D%7D%7Bs%7D%20%0A%5C%5C" alt="Z = \frac{X_i - \bar{X}}{s}
+\\"></span>
+  <p data-tool="mdnice编辑器">解读：</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>Z = 1.2：观测值比平均数大1.2个标准差。</section>
+    </li>
+    <li>
+      <section>Z = -0.5：观测值比平均数小0.5个标准差。</section>
+    </li>
+    <li>
+      <section>Z = 0：观测值等于平均数。</section>
+    </li>
+  </ul>
+  <p data-tool="mdnice编辑器">应用：</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>比较不同数据集。</section>
+    </li>
+    <li>
+      <section>标准化数据。</section>
+    </li>
+  </ul>
+  <h4 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">3. 切比雪夫定理</span><span
+      class="suffix"></span></h4>
+  <p data-tool="mdnice编辑器">适用于任何数据集，提供数据分布的一般性规律。</p>
+  <p data-tool="mdnice编辑器">定理内容：与平均数距离在Z个标准差内的数据比例至少为<span class="span-inline-equation" style="cursor:pointer"><img
+        class="Formula-image" eeimg="1" src="//www.zhihu.com/equation?tex=1%20-%201%2FZ%5E2" alt="1 - 1/Z^2"></span>。
+  </p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>Z = 2：至少75%。</section>
+    </li>
+    <li>
+      <section>Z = 3：至少89%。</section>
+    </li>
+  </ul>
+  <p data-tool="mdnice编辑器">实际应用：2025年网店商品价格分析。</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>平均售价：75元。</section>
+    </li>
+    <li>
+      <section>标准差：6元。</section>
+    </li>
+    <li>
+      <section>至少75%的商品售价在63-87元之间。</section>
+    </li>
+  </ul>
+  <h4 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">4. 经验法则（68-95-99.7法则）</span><span
+      class="suffix"></span></h4>
+  <p data-tool="mdnice编辑器">适用于近似正态分布的数据。</p>
+  <p data-tool="mdnice编辑器">内容：</p>
+  <section class="table-container" data-tool="mdnice编辑器">
+    <table data-draft-node="block" data-draft-type="table" data-size="normal">
+
+      <tbody>
+        <tr>
+          <th>范围</th>
+          <th>包含数据比例</th>
+        </tr>
+        <tr>
+          <td><span class="span-inline-equation" style="cursor:pointer"><img class="Formula-image" eeimg="1"
+                src="//www.zhihu.com/equation?tex=%5Cmu%20%5Cpm%201%5Csigma" alt="\mu \pm 1\sigma"></span></td>
+          <td>68.26%</td>
+        </tr>
+        <tr>
+          <td><span class="span-inline-equation" style="cursor:pointer"><img class="Formula-image" eeimg="1"
+                src="//www.zhihu.com/equation?tex=%5Cmu%20%5Cpm%202%5Csigma" alt="\mu \pm 2\sigma"></span></td>
+          <td>95.44%</td>
+        </tr>
+        <tr>
+          <td><span class="span-inline-equation" style="cursor:pointer"><img class="Formula-image" eeimg="1"
+                src="//www.zhihu.com/equation?tex=%5Cmu%20%5Cpm%203%5Csigma" alt="\mu \pm 3\sigma"></span></td>
+          <td>99.74%</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <p data-tool="mdnice编辑器">使用条件：仅适用于近似对称的钟型分布。</p>
+  <p data-tool="mdnice编辑器">切比雪夫定理 vs 经验法则：</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>切比雪夫：适用于任何分布，估计保守。</section>
+    </li>
+    <li>
+      <section>经验法则：适用于正态分布，估计精确。</section>
+    </li>
+  </ul>
+  <h4 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">5. 异常值检测</span><span
+      class="suffix"></span></h4>
+  <p data-tool="mdnice编辑器">异常值：异常大或异常小的观测值。</p>
+  <p data-tool="mdnice编辑器">检测标准：基于Z分数，|Z| &gt; 3视为异常。</p>
+  <p data-tool="mdnice编辑器">检测步骤：</p>
+  <ol data-tool="mdnice编辑器">
+    <li>
+      <section>计算每个观测值的Z分数。</section>
+    </li>
+    <li>
+      <section>识别|Z| &gt; 3的数值。</section>
+    </li>
+    <li>
+      <section>标记为疑似异常值。</section>
+    </li>
+    <li>
+      <section>进一步验证数据准确性。</section>
+    </li>
+  </ol>
+  <h3 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">两个变量间关系的度量</span><span
+      class="suffix"></span></h3>
+  <p data-tool="mdnice编辑器">研究背景：2025年音响设备商店广告次数与销售额关系。</p>
+  <h4 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">1. 协方差（Covariance）</span><span
+      class="suffix"></span></h4>
+  <p data-tool="mdnice编辑器">描述两个变量之间的线性关系方向。</p>
+  <p data-tool="mdnice编辑器">公式：
+    样本协方差：</p>
+  <span class="span-block-equation" style="cursor:pointer" data-tool="mdnice编辑器"><img class="Formula-image" eeimg="1"
+      src="//www.zhihu.com/equation?tex=%5Ctext%7Bcov%7D(X%2CY)%20%3D%20%5Cfrac%7B%5Csum%20(X_i%20-%20%5Cbar%7BX%7D)(Y_i%20-%20%5Cbar%7BY%7D)%7D%7Bn-1%7D%20%0A%5C%5C"
+      alt="\text{cov}(X,Y) = \frac{\sum (X_i - \bar{X})(Y_i - \bar{Y})}{n-1}
+\\"></span>
+  <p data-tool="mdnice编辑器">总体协方差：</p>
+  <span class="span-block-equation" style="cursor:pointer" data-tool="mdnice编辑器"><img class="Formula-image" eeimg="1"
+      src="//www.zhihu.com/equation?tex=%5Csigma_%7Bxy%7D%20%3D%20%5Cfrac%7B%5Csum%20(X_i%20-%20%5Cmu_x)(Y_i%20-%20%5Cmu_y)%7D%7BN%7D%20%0A%5C%5C"
+      alt="\sigma_{xy} = \frac{\sum (X_i - \mu_x)(Y_i - \mu_y)}{N}
+\\"></span>
+  <p data-tool="mdnice编辑器">解读：</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>正值：正相关。</section>
+    </li>
+    <li>
+      <section>负值：负相关。</section>
+    </li>
+    <li>
+      <section>零：无线性关系。</section>
+    </li>
+  </ul>
+  <p data-tool="mdnice编辑器">局限性：</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>仅判断方向，无法度量强度。</section>
+    </li>
+    <li>
+      <section>数值大小无标准参照。</section>
+    </li>
+    <li>
+      <section>单位依赖性强。</section>
+    </li>
+  </ul>
+  <h4 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">2. 皮尔逊相关系数</span><span
+      class="suffix"></span></h4>
+  <p data-tool="mdnice编辑器">度量线性关系方向和强度。</p>
+  <p data-tool="mdnice编辑器">公式：
+    样本相关系数：</p>
+  <span class="span-block-equation" style="cursor:pointer" data-tool="mdnice编辑器"><img class="Formula-image" eeimg="1"
+      src="//www.zhihu.com/equation?tex=r_%7Bxy%7D%20%3D%20%5Cfrac%7B%5Ctext%7Bcov%7D(X%2CY)%7D%7Bs_x%20%5Ctimes%20s_y%7D%20%0A%5C%5C"
+      alt="r_{xy} = \frac{\text{cov}(X,Y)}{s_x \times s_y}
+\\"></span>
+  <p data-tool="mdnice编辑器">总体相关系数：</p>
+  <span class="span-block-equation" style="cursor:pointer" data-tool="mdnice编辑器"><img class="Formula-image" eeimg="1"
+      src="//www.zhihu.com/equation?tex=%5Crho_%7Bxy%7D%20%3D%20%5Cfrac%7B%5Csigma_%7Bxy%7D%7D%7B%5Csigma_x%20%5Ctimes%20%5Csigma_y%7D%20%0A%5C%5C"
+      alt="\rho_{xy} = \frac{\sigma_{xy}}{\sigma_x \times \sigma_y}
+\\"></span>
+  <p data-tool="mdnice编辑器">相关系数取值与解读：</p>
+  <section class="table-container" data-tool="mdnice编辑器">
+    <table data-draft-node="block" data-draft-type="table" data-size="normal">
+
+      <tbody>
+        <tr>
+          <th>相关系数范围</th>
+          <th>关系类型</th>
+          <th>强度描述</th>
+        </tr>
+        <tr>
+          <td>r = 1</td>
+          <td>完全正相关</td>
+          <td>所有点在正斜率直线上</td>
+        </tr>
+        <tr>
+          <td>0.7 &lt; r &lt; 1</td>
+          <td>强正相关</td>
+          <td>明显的正向线性关系</td>
+        </tr>
+        <tr>
+          <td>0.3 &lt; r ≤ 0.7</td>
+          <td>中等正相关</td>
+          <td>一定程度的正向关系</td>
+        </tr>
+        <tr>
+          <td>0 &lt; r ≤ 0.3</td>
+          <td>弱正相关</td>
+          <td>微弱的正向关系</td>
+        </tr>
+        <tr>
+          <td>r = 0</td>
+          <td>无线性关系</td>
+          <td>无明显线性关系</td>
+        </tr>
+        <tr>
+          <td>-0.3 ≤ r &lt; 0</td>
+          <td>弱负相关</td>
+          <td>微弱的负向关系</td>
+        </tr>
+        <tr>
+          <td>-0.7 ≤ r &lt; -0.3</td>
+          <td>中等负相关</td>
+          <td>一定程度的负向关系</td>
+        </tr>
+        <tr>
+          <td>-1 &lt; r &lt; -0.7</td>
+          <td>强负相关</td>
+          <td>明显的负向线性关系</td>
+        </tr>
+        <tr>
+          <td>r = -1</td>
+          <td>完全负相关</td>
+          <td>所有点在负斜率直线上</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <p data-tool="mdnice编辑器">简化记忆：|r|越接近1，关系越强；越接近0，关系越弱。</p>
+  <p data-tool="mdnice编辑器">完全相关实例：数据[(6,12), (14,32), (16,52)]。</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>r = 1，完全正相关。</section>
+    </li>
+  </ul>
+  <p data-tool="mdnice编辑器">广告效果分析结果：<span class="span-inline-equation" style="cursor:pointer"><img class="Formula-image"
+        eeimg="1" src="//www.zhihu.com/equation?tex=r_%7Bxy%7D%20%3D%200.94" alt="r_{xy} = 0.94"></span>。
+    结论：广告次数与销售额存在强正相关。</p>
+  <h4 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">3. 重要提醒：相关不等于因果</span><span
+      class="suffix"></span></h4>
+  <p data-tool="mdnice编辑器">相关系数的局限：</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>只测量线性关系。</section>
+    </li>
+    <li>
+      <section>不代表因果关系。</section>
+    </li>
+    <li>
+      <section>可能存在第三变量影响。</section>
+    </li>
+  </ul>
+  <p data-tool="mdnice编辑器">实例：学历与收入呈正相关，但收入还受个人能力、工作经验等因素影响。</p>
+  <p data-tool="mdnice编辑器">分析建议：</p>
+  <ol data-tool="mdnice编辑器">
+    <li>
+      <section>谨慎解读相关结果。</section>
+    </li>
+    <li>
+      <section>寻找潜在第三变量。</section>
+    </li>
+    <li>
+      <section>结合专业知识判断。</section>
+    </li>
+    <li>
+      <section>因果推断需更严格的研究设计。</section>
+    </li>
+  </ol>
+  <h2 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">学习总结</span><span class="suffix"></span>
+  </h2>
+  <h3 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">位置度量方法</span><span class="suffix"></span>
+  </h3>
+  <section class="table-container" data-tool="mdnice编辑器">
+    <table data-draft-node="block" data-draft-type="table" data-size="normal">
+
+      <tbody>
+        <tr>
+          <th>方法</th>
+          <th>适用场景</th>
+          <th>优劣特点</th>
+        </tr>
+        <tr>
+          <td>算术平均数</td>
+          <td>对称分布</td>
+          <td>受极值影响大</td>
+        </tr>
+        <tr>
+          <td>加权平均数</td>
+          <td>不同重要性数据</td>
+          <td>考虑权重分配</td>
+        </tr>
+        <tr>
+          <td>几何平均数</td>
+          <td>增长率计算</td>
+          <td>消除复利效应</td>
+        </tr>
+        <tr>
+          <td>中位数</td>
+          <td>偏态分布</td>
+          <td>不受极值影响</td>
+        </tr>
+        <tr>
+          <td>众数</td>
+          <td>定性分析</td>
+          <td>反映最常见值</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <h3 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">变异度量方法</span><span class="suffix"></span>
+  </h3>
+  <section class="table-container" data-tool="mdnice编辑器">
+    <table data-draft-node="block" data-draft-type="table" data-size="normal">
+
+      <tbody>
+        <tr>
+          <th>方法</th>
+          <th>计算方式</th>
+          <th>应用特点</th>
+        </tr>
+        <tr>
+          <td>极差</td>
+          <td>最大值-最小值</td>
+          <td>简单但不稳定</td>
+        </tr>
+        <tr>
+          <td>四分位数间距</td>
+          <td>Q3-Q1</td>
+          <td>排除极端影响</td>
+        </tr>
+        <tr>
+          <td>方差</td>
+          <td>离差平方平均</td>
+          <td>最全面准确</td>
+        </tr>
+        <tr>
+          <td>标准差</td>
+          <td>方差平方根</td>
+          <td>单位直观</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <h3 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">高级分析技术</span><span class="suffix"></span>
+  </h3>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>偏度分析：判断数据分布形态。</section>
+    </li>
+    <li>
+      <section>Z分数：标准化相对位置。</section>
+    </li>
+    <li>
+      <section>切比雪夫定理：通用分布规律。</section>
+    </li>
+    <li>
+      <section>经验法则：正态分布专用。</section>
+    </li>
+    <li>
+      <section>异常值检测：数据质量控制。</section>
+    </li>
+  </ul>
+  <h3 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">关系度量方法</span><span class="suffix"></span>
+  </h3>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>协方差：关系方向判断。</section>
+    </li>
+    <li>
+      <section>相关系数：关系强度测量。</section>
+    </li>
+    <li>
+      <section>注意事项：相关 ≠ 因果。</section>
+    </li>
+  </ul>
+  <h3 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">理论要点</span><span class="suffix"></span>
+  </h3>
+  <ol data-tool="mdnice编辑器">
+    <li>
+      <section>样本统计量与总体参数的区别与联系。</section>
+    </li>
+    <li>
+      <section>无偏估计的重要性（除以n-1）。</section>
+    </li>
+    <li>
+      <section>数据分布形态对统计方法选择的影响。</section>
+    </li>
+    <li>
+      <section>标准化处理在比较分析中的作用。</section>
+    </li>
+  </ol>
+  <h3 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">实用技能</span><span class="suffix"></span>
+  </h3>
+  <ol data-tool="mdnice编辑器">
+    <li>
+      <section>根据数据分布特点选择位置度量方法。</section>
+    </li>
+    <li>
+      <section>使用Z分数有效识别异常值。</section>
+    </li>
+    <li>
+      <section>准确解读相关分析，避免因果误解。</section>
+    </li>
+    <li>
+      <section>综合运用多种方法描述数据特征。</section>
+    </li>
+  </ol>
+  <h3 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">常见误区</span><span class="suffix"></span>
+  </h3>
+  <ol data-tool="mdnice编辑器">
+    <li>
+      <section>盲目使用算术平均数，忽略数据分布特点。</section>
+    </li>
+    <li>
+      <section>夸大相关系数意义，混淆相关与因果。</section>
+    </li>
+    <li>
+      <section>忽略极值影响，未进行异常值检测。</section>
+    </li>
+    <li>
+      <section>单一指标判断，缺乏综合分析。</section>
+    </li>
+  </ol>
+  <h3 data-tool="mdnice编辑器"><span class="prefix"></span><span class="content">实际应用指南</span><span class="suffix"></span>
+  </h3>
+  <p data-tool="mdnice编辑器">数据分析步骤：</p>
+  <ol data-tool="mdnice编辑器">
+    <li>
+      <section>数据探索：计算基本统计量。</section>
+    </li>
+    <li>
+      <section>分布检查：绘制直方图，计算偏度。</section>
+    </li>
+    <li>
+      <section>异常检测：使用Z分数识别极值。</section>
+    </li>
+    <li>
+      <section>关系分析：计算相关系数。</section>
+    </li>
+    <li>
+      <section>结果解读：结合业务背景分析。</section>
+    </li>
+  </ol>
+  <p data-tool="mdnice编辑器">商业决策应用：</p>
+  <ul data-tool="mdnice编辑器">
+    <li>
+      <section>供应商选择：比较交货时间变异程度。</section>
+    </li>
+    <li>
+      <section>产品定价：分析消费额分布特点。</section>
+    </li>
+    <li>
+      <section>营销效果：评估广告投入与销售关系。</section>
+    </li>
+    <li>
+      <section>风险评估：使用标准差衡量投资风险。</section>
+    </li>
+  </ul>
+</section>

@@ -1,3 +1,58 @@
+```instructions
+## Purpose
+
+This file gives concise, actionable instructions for AI coding agents working on this repository. It highlights the generator-driven workflow, dev/test steps, project-specific conventions, and quick examples to make edits safe and reviewable.
+
+## Big picture
+
+- The extension replaces VS Code's Markdown preview styling with GitHub Markdown CSS themes.
+- CSS is generated (authoritative) by `build/generate-github-css.mjs` and written to `dist/`. `package.json` exposes those files via `contributes.markdown.previewStyles` so the Markdown preview loads them at runtime.
+
+## Read these files first
+
+- `build/generate-github-css.mjs` — generator; controls `themes` array, selector rewriting, and filename mapping.
+- `package.json` — `scripts.build`, `scripts.vscode:prepublish`, and `contributes.markdown.previewStyles`.
+- `dist/` — generated outputs (CSS + compiled extension). Do not commit manual edits here.
+- `README.md` — user-facing notes; helpful for verifying expected behavior.
+
+## Dev quick commands
+
+- Install deps: `npm install`
+- Generate CSS outputs: `npm run build`
+  - This runs `node ./build/generate-github-css.mjs` and writes `github-markdown-*.css` into `dist/`.
+- Prepare for publishing (includes build): `npm run vscode:prepublish`
+- Test locally: open the repo in VS Code and launch the Extension Development Host (Run Extension). After `npm run build`, reload and open a Markdown preview to confirm style changes.
+
+## Conventions & gotchas (important)
+
+- Never hand-edit files under `dist/`. Always change the generator or source templates and run `npm run build`.
+- Scope any custom rules to `.github-markdown-body` — the generator relies on that root selector to isolate styles.
+- Theme identifiers in the generator use underscores (`dark_dimmed`) but output filenames replace `_` with `-` (e.g. `github-markdown-dark-dimmed.css`).
+- If you add or rename themes, update `themes` in `build/generate-github-css.mjs`, run `npm run build`, and ensure `package.json` references the exact output filenames.
+
+## Useful code patterns and searches
+
+- Look for `.github-markdown-body` to find where custom styles should apply.
+- Search for `markdown.previewStyles` in `package.json` to see which files are injected into previews.
+- Inspect `build/generate-github-css.mjs` for the selector rewriting logic (it shows how the generator adapts GitHub CSS to VS Code color modes).
+
+## Concrete examples
+
+- Example theme identifier -> filename: `dark_dimmed` -> `github-markdown-dark-dimmed.css`.
+- Generator entry: `build/generate-github-css.mjs` contains a `themes` array — add/remove identifiers there, then run `npm run build`.
+
+## What to do when changing styles
+
+1. Edit `build/generate-github-css.mjs` (or the template it uses).
+2. Run `npm run build` and confirm files appear in `dist/`.
+3. If you changed `package.json` `contributes.markdown.previewStyles`, ensure filenames match the new outputs.
+4. Launch VS Code Extension Development Host and open a Markdown preview to validate.
+
+## Asking for clarification
+
+If something in the codebase is unclear or you'd like additional snippets (e.g., unit-test harness, local debug tips for the generator), reply with the area you want expanded and I will update this guide.
+
+```
 ## What this repo is
 
 This VS Code extension replaces the built-in Markdown preview styling with GitHub's Markdown CSS themes. The repo generates theme-aware CSS files into `dist/` and exposes them via the `markdown.previewStyles` contribution in `package.json`.
